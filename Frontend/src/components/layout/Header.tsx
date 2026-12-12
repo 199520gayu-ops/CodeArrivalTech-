@@ -44,7 +44,6 @@ export function Header() {
               className="h-9 appearance-none rounded-full border border-brand/20 bg-transparent pl-9 pr-4 text-sm font-medium text-brand focus:outline-none dark:border-border dark:text-foreground"
             >
               <option value="en" className="bg-card text-foreground">English</option>
-              <option value="ta" className="bg-card text-foreground">தமிழ்</option>
               <option value="hi" className="bg-card text-foreground">हिन्दी</option>
             </select>
           </label>
@@ -100,7 +99,6 @@ export function Header() {
             className="mt-2 h-10 w-full rounded-full border border-brand/20 bg-transparent px-4 text-sm font-medium text-brand dark:border-border dark:text-foreground"
           >
             <option value="en" className="bg-card text-foreground">English</option>
-            <option value="ta" className="bg-card text-foreground">தமிழ்</option>
             <option value="hi" className="bg-card text-foreground">हिन्दी</option>
           </select>
 

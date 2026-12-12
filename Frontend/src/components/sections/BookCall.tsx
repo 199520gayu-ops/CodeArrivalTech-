@@ -7,55 +7,53 @@ import { CONTACT } from "@/content";
 import { go } from "@/lib/scroll";
 
 type Tr = Record<Lang, string>;
-const T = (en: string, ta: string, hi: string): Tr => ({ en, ta, hi });
+const T = (en: string, hi: string): Tr => ({ en, hi });
 
-/* ---------- All text for this page (English / Tamil / Hindi) ---------- */
+/* ---------- All text for this page (English / Hindi) ---------- */
 const txt = {
-  title: T("Tell us about your website", "உங்கள் இணையதளத்தை பற்றி சொல்லுங்கள்", "हमें अपनी वेबसाइट के बारे में बताएँ"),
+  title: T("Tell us about your website", "हमें अपनी वेबसाइट के बारे में बताएँ"),
   sub: T(
     "Fill in the form and we’ll reply within one working day with a few questions, or a time for a free 20-minute call.",
-    "படிவத்தை நிரப்புங்கள்; ஒரு வேலை நாளுக்குள் சில கேள்விகளுடன் அல்லது இலவச 20 நிமிட அழைப்புக்கான நேரத்துடன் பதிலளிப்போம்.",
     "फॉर्म भरें, हम एक कार्यदिवस के भीतर कुछ सवालों या फ्री 20 मिनट की कॉल के समय के साथ जवाब देंगे।"
   ),
-  note: T("we reply within 4 working hours", "4 வேலை நேரத்துக்குள் பதிலளிப்போம்", "हम 4 कार्य घंटों में जवाब देते हैं"),
-  email: T("Email", "மின்னஞ்சல்", "ईमेल"),
-  phone: T("Phone", "தொலைபேசி", "फोन"),
-  studio: T("Studio", "முகவரி", "पता"),
-  name: T("Name", "பெயர்", "नाम"),
-  namePh: T("Your full name", "உங்கள் முழு பெயர்", "आपका पूरा नाम"),
-  workEmail: T("Work email", "அலுவலக மின்னஞ்சல்", "वर्क ईमेल"),
-  company: T("Company", "நிறுவனம்", "कंपनी"),
-  companyPh: T("Company name", "நிறுவனத்தின் பெயர்", "कंपनी का नाम"),
-  website: T("Current website (optional)", "தற்போதைய இணையதளம் (விருப்பம்)", "मौजूदा वेबसाइट (वैकल्पिक)"),
-  need: T("What do you need?", "உங்களுக்கு என்ன தேவை?", "आपको क्या चाहिए?"),
-  budget: T("Budget", "பட்ஜெட்", "बजट"),
-  project: T("Tell us about your project", "உங்கள் திட்டத்தை பற்றி சொல்லுங்கள்", "अपने प्रोजेक्ट के बारे में बताएँ"),
+  note: T("we reply within 4 working hours", "हम 4 कार्य घंटों में जवाब देते हैं"),
+  email: T("Email", "ईमेल"),
+  phone: T("Phone", "फोन"),
+  studio: T("Studio", "पता"),
+  name: T("Name", "नाम"),
+  namePh: T("Your full name", "आपका पूरा नाम"),
+  workEmail: T("Work email", "वर्क ईमेल"),
+  company: T("Company", "कंपनी"),
+  companyPh: T("Company name", "कंपनी का नाम"),
+  website: T("Current website (optional)", "मौजूदा वेबसाइट (वैकल्पिक)"),
+  need: T("What do you need?", "आपको क्या चाहिए?"),
+  budget: T("Budget", "बजट"),
+  project: T("Tell us about your project", "अपने प्रोजेक्ट के बारे में बताएँ"),
   projectPh: T(
     "Your business, your customers and what you want the site to do",
-    "உங்கள் வணிகம், வாடிக்கையாளர்கள், தளம் என்ன செய்ய வேண்டும்",
     "आपका बिज़नेस, आपके ग्राहक और साइट से आप क्या चाहते हैं"
   ),
-  send: T("Book my free call", "என் இலவச அழைப்பை பதிவு செய்", "मेरी फ्री कॉल बुक करें"),
-  sending: T("Sending…", "அனுப்புகிறது…", "भेज रहे हैं…"),
-  ok: T("Thanks! We’ll reply within 4 working hours.", "நன்றி! 4 வேலை நேரத்துக்குள் பதிலளிப்போம்.", "धन्यवाद! हम 4 कार्य घंटों में जवाब देंगे।"),
-  err: T("Something went wrong. Please email us instead.", "ஏதோ தவறு. தயவுசெய்து மின்னஞ்சல் அனுப்புங்கள்.", "कुछ गड़बड़ हुई। कृपया हमें ईमेल करें।"),
-  home: T("Back to home", "முகப்புக்கு திரும்பு", "होम पर वापस जाएँ"),
+  send: T("Book my free call", "मेरी फ्री कॉल बुक करें"),
+  sending: T("Sending…", "भेज रहे हैं…"),
+  ok: T("Thanks! We’ll reply within 4 working hours.", "धन्यवाद! हम 4 कार्य घंटों में जवाब देंगे।"),
+  err: T("Something went wrong. Please email us instead.", "कुछ गड़बड़ हुई। कृपया हमें ईमेल करें।"),
+  home: T("Back to home", "होम पर वापस जाएँ"),
 };
 
 /* The English text is what gets saved to your Google Sheet. */
 const needs: Tr[] = [
-  T("A new website", "புதிய இணையதளம்", "नई वेबसाइट"),
-  T("A web app", "வெப் செயலி", "वेब ऐप"),
-  T("A website redesign", "இணையதள மறுவடிவமைப்பு", "वेबसाइट रीडिज़ाइन"),
-  T("A landing page", "லேண்டிங் பக்கம்", "लैंडिंग पेज"),
-  T("Branding", "பிராண்டிங்", "ब्रांडिंग"),
-  T("Ongoing website care", "தொடர் பராமரிப்பு", "लगातार वेबसाइट केयर"),
+  T("A new website", "नई वेबसाइट"),
+  T("A web app", "वेब ऐप"),
+  T("A website redesign", "वेबसाइट रीडिज़ाइन"),
+  T("A landing page", "लैंडिंग पेज"),
+  T("Branding", "ब्रांडिंग"),
+  T("Ongoing website care", "लगातार वेबसाइट केयर"),
 ];
 const budgets: Tr[] = [
-  T("Under ₹1,00,000", "₹1,00,000-க்கு கீழ்", "₹1,00,000 से कम"),
-  T("₹1,00,000 to ₹2,50,000", "₹1,00,000 – ₹2,50,000", "₹1,00,000 – ₹2,50,000"),
-  T("₹2,50,000 to ₹5,00,000", "₹2,50,000 – ₹5,00,000", "₹2,50,000 – ₹5,00,000"),
-  T("Above ₹5,00,000", "₹5,00,000-க்கு மேல்", "₹5,00,000 से ऊपर"),
+  T("Under ₹1,00,000", "₹1,00,000 से कम"),
+  T("₹1,00,000 to ₹2,50,000", "₹1,00,000 – ₹2,50,000"),
+  T("₹2,50,000 to ₹5,00,000", "₹2,50,000 – ₹5,00,000"),
+  T("Above ₹5,00,000", "₹5,00,000 से ऊपर"),
 ];
 
 /* ---------- Small helpers ---------- */

@@ -95,7 +95,7 @@ export function Hero() {
                 <path d="M2 18C12 22 28 19 39 8M39 8L30 7.5M39 8L37.5 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <Button className="h-[46px] rounded-xl px-6 text-base" onClick={() => go("contact")}>{ui.cta[lang]}</Button>
+            <Button className="h-[46px] rounded-full bg-brand px-6 text-base text-brand-foreground hover:bg-brand/90" onClick={() => go("contact")}>{ui.cta[lang]}</Button>
             <Button variant="outline" className="h-[46px] rounded-xl border-border/70 bg-card px-6 text-base text-foreground hover:bg-card/70" onClick={() => go("work")}>
               {ui.seeWork[lang]}
             </Button>

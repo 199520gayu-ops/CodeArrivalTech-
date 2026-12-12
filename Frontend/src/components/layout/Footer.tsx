@@ -7,11 +7,11 @@ import { go } from "@/lib/scroll";
 import { Logo } from "@/components/layout/Logo";
 
 type Tr = Record<Lang, string>;
-const T = (en: string, ta: string, hi: string): Tr => ({ en, ta, hi });
+const T = (en: string, hi: string): Tr => ({ en, hi });
 
-const studioLabel = T("Studio", "ஸ்டுடியோ", "स्टूडियो");
-const privacy = T("Privacy", "தனியுரிமை", "गोपनीयता");
-const terms = T("Terms", "விதிமுறைகள்", "शर्तें");
+const studioLabel = T("Studio", "स्टूडियो");
+const privacy = T("Privacy", "गोपनीयता");
+const terms = T("Terms", "शर्तें");
 
 /* Replace the "#" links with your real profiles */
 const SOCIALS = [

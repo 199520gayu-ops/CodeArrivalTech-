@@ -5,7 +5,7 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      fontFamily: { sans: ["Plus Jakarta Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "system-ui", "sans-serif"] },
+      fontFamily: { sans: ["Plus Jakarta Sans", "Noto Sans Devanagari", "system-ui", "sans-serif"] },
       colors: {
         background: c("background"), foreground: c("foreground"), card: c("card"),
         muted: c("muted"), "muted-foreground": c("muted-foreground"), border: c("border"),

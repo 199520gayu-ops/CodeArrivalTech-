@@ -1,5 +1,5 @@
 # Code Arrival Tech
-React + TypeScript + Tailwind + shadcn/ui. English / Tamil / Hindi, light / dark.
+React + TypeScript + Tailwind + shadcn/ui. English / Hindi, light / dark.
 
     npm install
     cp .env.example .env      # add your Google Apps Script URL

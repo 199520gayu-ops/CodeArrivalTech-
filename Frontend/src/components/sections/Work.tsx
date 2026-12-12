@@ -1,4 +1,14 @@
-import { ArrowUpRight } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  RotateCcw,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefs } from "@/prefs";
 import { ui, projects } from "@/content";
@@ -8,14 +18,18 @@ import { Wrap } from "@/components/common/Section";
 const WORK_ITEMS = [
   {
     image:
-      "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aurora",
-    fallbackDesc: "Spatial Design System",
+    fallbackDesc: "Spatial Design System & Architecture",
     fallbackResult: "+240% ROI",
   },
   {
     image:
       "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     fallbackName: "Kinect",
     fallbackDesc: "Ergonomic Commerce Platform",
     fallbackResult: "+240% ROI",
@@ -23,6 +37,8 @@ const WORK_ITEMS = [
   {
     image:
       "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     fallbackName: "Vista",
     fallbackDesc: "Workspace Experience",
     fallbackResult: "+240% ROI",
@@ -30,6 +46,8 @@ const WORK_ITEMS = [
   {
     image:
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
     fallbackName: "Ion",
     fallbackDesc: "Financial Intelligence Suite",
     fallbackResult: "+340% ROI",
@@ -37,6 +55,8 @@ const WORK_ITEMS = [
   {
     image:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
     fallbackName: "Sol",
     fallbackDesc: "Architectural Lighting Studio",
     fallbackResult: "+240% ROI",
@@ -44,199 +64,325 @@ const WORK_ITEMS = [
   {
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+    video:
+      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aura",
     fallbackDesc: "Mobile App Redesign",
     fallbackResult: "+340% ROI",
   },
 ];
 
-const CARD_PRESETS = [
-  {
-    gridClass: "md:col-span-3 md:row-span-2",
-    aspectClass: "aspect-[4/4.3] md:aspect-auto md:flex-1",
-    cardBg:
-      "bg-gradient-to-br from-[#f2d5c8] via-[#f6e6de] to-[#fbf8f5] text-[#1a1816] ring-1 ring-black/[0.06]",
-    subText: "text-[#635d56]",
-    pillBg: "bg-black/[0.05] text-[#1a1816] ring-1 ring-black/[0.08]",
-    actionBtn:
-      "bg-black/5 text-[#1a1816] group-hover:bg-[#1a1816] group-hover:text-white",
-    imageTint: "from-[#d99b88]/25 via-transparent to-black/10",
-  },
-  {
-    gridClass: "md:col-span-3 md:row-span-2",
-    aspectClass: "aspect-[4/4.1] md:aspect-auto md:flex-1",
-    cardBg:
-      "bg-gradient-to-br from-[#c38264] via-[#b47254] to-[#9c5d41] text-white ring-1 ring-white/20",
-    subText: "text-white/80",
-    pillBg: "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md",
-    actionBtn:
-      "bg-white/15 text-white group-hover:bg-white group-hover:text-[#9c5d41]",
-    imageTint: "from-[#7a4128]/30 via-transparent to-black/20",
-  },
-  {
-    gridClass: "md:col-span-3 md:row-span-1",
-    aspectClass: "aspect-[16/9]",
-    cardBg:
-      "bg-gradient-to-br from-[#d3e5f3] via-[#e2eef7] to-[#eef5fa] text-[#14202b] ring-1 ring-[#14202b]/[0.07]",
-    subText: "text-[#4c6070]",
-    pillBg:
-      "bg-[#14202b]/[0.06] text-[#14202b] ring-1 ring-[#14202b]/[0.08]",
-    actionBtn:
-      "bg-[#14202b]/5 text-[#14202b] group-hover:bg-[#14202b] group-hover:text-white",
-    imageTint: "from-[#8ab4d4]/20 via-transparent to-transparent",
-  },
-  {
-    gridClass: "md:col-span-6 md:row-span-1",
-    aspectClass: "aspect-[21/9]",
-    cardBg:
-      "bg-gradient-to-br from-[#1b2c4e] via-[#13203b] to-[#0b1324] text-white ring-1 ring-white/15",
-    subText: "text-slate-300/85",
-    pillBg: "bg-white/10 text-sky-200 ring-1 ring-white/15 backdrop-blur-md",
-    actionBtn:
-      "bg-white/10 text-white group-hover:bg-white group-hover:text-[#0b1324]",
-    imageTint: "from-[#091021]/40 via-transparent to-[#0b1324]/40",
-  },
-  {
-    gridClass: "md:col-span-3 md:row-span-1",
-    aspectClass: "aspect-[4/3]",
-    cardBg:
-      "bg-gradient-to-br from-[#ead6a3] via-[#efe0b8] to-[#f6ecd2] text-[#241e12] ring-1 ring-black/[0.06]",
-    subText: "text-[#61563d]",
-    pillBg: "bg-black/[0.05] text-[#241e12] ring-1 ring-black/[0.08]",
-    actionBtn:
-      "bg-black/5 text-[#241e12] group-hover:bg-[#241e12] group-hover:text-white",
-    imageTint: "from-[#c2a45b]/25 via-transparent to-transparent",
-  },
-  {
-    gridClass: "md:col-span-3 md:row-span-1",
-    aspectClass: "aspect-[16/9]",
-    cardBg:
-      "bg-gradient-to-br from-[#adc0b2] via-[#bccbc0] to-[#cdd9d0] text-[#152118] ring-1 ring-black/[0.06]",
-    subText: "text-[#3d5042]",
-    pillBg: "bg-black/[0.05] text-[#152118] ring-1 ring-black/[0.08]",
-    actionBtn:
-      "bg-black/5 text-[#152118] group-hover:bg-[#152118] group-hover:text-white",
-    imageTint: "from-[#76917d]/25 via-transparent to-transparent",
-  },
-];
-
 export function Work() {
   const { lang } = usePrefs();
+  const [featuredIdx, setFeaturedIdx] = useState(0);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const allItems = WORK_ITEMS.map((item, idx) => {
+    const p = projects[idx];
+    return {
+      ...item,
+      idx,
+      title: p?.name ?? item.fallbackName,
+      description: p?.d?.[lang] ?? item.fallbackDesc,
+      result: p?.result ?? item.fallbackResult,
+    };
+  });
+
+  const featured = allItems[featuredIdx] ?? allItems[0];
+  const secondaryItems = allItems
+    .filter((item) => item.idx !== featured.idx)
+    .slice(0, 3);
+
+  useEffect(() => {
+    setProgress(0);
+    if (isVideoOpen && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [featured.idx, isVideoOpen]);
+
+  const handleSelectProject = (idx: number, autoPlay = false) => {
+    setFeaturedIdx(idx);
+    if (autoPlay) {
+      setIsVideoOpen(true);
+    }
+  };
+
+  const handlePrev = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setFeaturedIdx((prev) => (prev - 1 + allItems.length) % allItems.length);
+  };
+
+  const handleNext = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setFeaturedIdx((prev) => (prev + 1) % allItems.length);
+  };
+
+  const togglePlayVideo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!isVideoOpen) {
+      setIsVideoOpen(true);
+      return;
+    }
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (videoRef.current) {
+        videoRef.current.muted = next;
+      }
+      return next;
+    });
+  };
+
+  const handleTimeUpdate = () => {
+    if (!videoRef.current || !videoRef.current.duration) return;
+    setProgress((videoRef.current.currentTime / videoRef.current.duration) * 100);
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    if (!videoRef.current || !videoRef.current.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    videoRef.current.currentTime = ratio * videoRef.current.duration;
+    setProgress(ratio * 100);
+  };
 
   return (
     <Wrap id="work" className="relative">
-      {/* Header matching the Hatch / Framer clean sans-serif aesthetic */}
-      <div data-gsap-item className="mb-10 flex items-center justify-between gap-4 md:mb-12">
-        <div className="flex items-center gap-3">
-          <span
-            className="select-none text-2xl leading-none text-[#18181b] md:text-[2rem]"
-            aria-hidden="true"
-          >
-            ☞
-          </span>
-          <h2 className="font-sans text-3xl font-medium tracking-[-0.035em] text-[#18181b] sm:text-4xl md:text-[2.65rem]">
-            {ui.work[lang]}
-          </h2>
-        </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-10 rounded-[12px] border-[#e4e4e7] bg-white px-4 font-sans text-sm font-medium tracking-[-0.01em] text-[#18181b] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:bg-[#fafafa] hover:text-[#18181b]"
-        >
-          {ui.all[lang]}
-        </Button>
-      </div>
-
-      {/* Floto Bento Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-9 md:gap-6">
-        {WORK_ITEMS.map((item, idx) => {
-          const p = projects[idx];
-          const preset = CARD_PRESETS[idx % CARD_PRESETS.length];
-          const indexLabel = String(idx + 1).padStart(2, "0");
-
-          const title = p?.name ?? item.fallbackName;
-          const description = p?.d?.[lang] ?? item.fallbackDesc;
-          const result = p?.result ?? item.fallbackResult;
-
-          return (
+      <div
+        data-gsap-item
+        className="relative overflow-hidden rounded-[28px] border border-border bg-card p-4 text-foreground shadow-[0_18px_45px_-18px_rgba(15,23,42,0.1)] sm:p-6 lg:p-8"
+      >
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
             <article
-              key={`${title}-${idx}`}
-              data-gsap-item
-              className={cn(
-                "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] p-3.5 font-sans shadow-[0_16px_38px_-14px_rgba(0,0,0,0.12)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_56px_-14px_rgba(0,0,0,0.2)] sm:p-4",
-                preset.gridClass,
-                preset.cardBg
-              )}
+              onClick={() => {
+                if (!isVideoOpen) setIsVideoOpen(true);
+              }}
+              className="group relative h-full min-h-[400px] w-full cursor-pointer overflow-hidden rounded-[22px] bg-zinc-950 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.22)] ring-1 ring-black/[0.06] sm:min-h-[460px]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-80"
-              />
-
-              <div
-                className={cn(
-                  "relative w-full overflow-hidden rounded-[18px] ring-1 ring-black/[0.06] shadow-[0_6px_20px_rgba(0,0,0,0.07)]",
-                  preset.aspectClass
-                )}
-              >
+              {isVideoOpen ? (
+                <video
+                  ref={videoRef}
+                  key={featured.video}
+                  src={featured.video}
+                  poster={featured.image}
+                  autoPlay
+                  loop
+                  muted={isMuted}
+                  playsInline
+                  onTimeUpdate={handleTimeUpdate}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
                 <img
-                  src={item.image}
-                  alt={title}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                  loading="lazy"
+                  src={featured.image}
+                  alt={featured.title}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
+              )}
 
-                <div
-                  className={cn(
-                    "pointer-events-none absolute inset-0 bg-gradient-to-b",
-                    preset.imageTint
-                  )}
-                />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
 
-                <div className="absolute inset-x-3 top-3 flex items-center justify-between">
-                  <span className="rounded-full bg-black/25 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-white/95 backdrop-blur-md ring-1 ring-white/20">
-                    {indexLabel}
-                  </span>
-
-                  <span
-                    className={cn(
-                      "flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-all duration-300 group-hover:scale-105",
-                      preset.actionBtn
-                    )}
-                  >
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-end justify-between gap-3 px-1 pb-0.5">
-                <div className="min-w-0">
-                  <h3 className="truncate font-sans text-lg font-medium tracking-[-0.025em] sm:text-xl">
-                    {title}
-                  </h3>
-                  <p
-                    className={cn(
-                      "mt-0.5 truncate text-xs font-normal tracking-[-0.01em] sm:text-[13px]",
-                      preset.subText
-                    )}
-                  >
-                    {description}
-                  </p>
-                </div>
-
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full px-3 py-1 text-[11px] font-medium tracking-[-0.01em] transition-transform duration-300 group-hover:scale-[1.03]",
-                    preset.pillBg
-                  )}
-                >
-                  {result}
+              <div className="absolute left-4 top-4 z-10 flex items-center gap-2 sm:left-5 sm:top-5">
+                <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-white backdrop-blur-md ring-1 ring-white/25">
+                  {String(featured.idx + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded-full bg-black/45 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-md ring-1 ring-white/15">
+                  {featured.result}
                 </span>
               </div>
+
+              <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end p-6 sm:p-7">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">
+                  {isVideoOpen
+                    ? ui.nowPlaying[lang]
+                    : ui.featuredProject[lang]}
+                </span>
+
+                <h3 className="mt-1.5 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
+                  {featured.title}
+                </h3>
+
+                {isVideoOpen && (
+                  <div
+                    onClick={handleSeek}
+                    role="progressbar"
+                    aria-valuenow={Math.round(progress)}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="mt-4 h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-white/25"
+                  >
+                    <div
+                      className="h-full rounded-full bg-brand transition-all duration-150"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                )}
+
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={togglePlayVideo}
+                      aria-label={isVideoOpen ? "Pause or play video" : "Play video"}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/15 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-brand hover:bg-brand hover:text-brand-foreground"
+                    >
+                      {isVideoOpen && videoRef.current && !videoRef.current.paused ? (
+                        <Pause className="h-4 w-4 fill-current" />
+                      ) : (
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
+                      )}
+                    </button>
+
+                    {isVideoOpen && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={toggleMute}
+                          aria-label={isMuted ? "Unmute video" : "Mute video"}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                        >
+                          {isMuted ? (
+                            <VolumeX className="h-4 w-4" />
+                          ) : (
+                            <Volume2 className="h-4 w-4" />
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsVideoOpen(false);
+                          }}
+                          aria-label="Back to cover image"
+                          title="Cover view"
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-[-0.01em] text-white/95 transition-transform duration-300 group-hover:translate-x-1">
+                    {isVideoOpen ? "Watching Preview" : "Watch Reel"}
+                    <ArrowUpRight className="h-4 w-4 text-white/85" />
+                  </span>
+                </div>
+              </div>
             </article>
-          );
-        })}
+          </div>
+
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-[-0.01em] text-muted-foreground">
+                <span className="inline-block h-2 w-2 rounded-full bg-brand" />
+                <span>
+                  Project {String(featured.idx + 1).padStart(2, "0")} of{" "}
+                  {String(allItems.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  title="Previous"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-all duration-200 hover:border-brand hover:bg-brand hover:text-brand-foreground active:scale-95"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  title="Next"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-all duration-200 hover:border-brand hover:bg-brand hover:text-brand-foreground active:scale-95"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+                  {ui.work[lang]} · {featured.title}
+                </p>
+                <h2 className="mt-2 max-w-2xl text-2xl font-bold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-3xl">
+                  {featured.description}
+                </h2>
+                <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {ui.workSub[lang]}
+                </p>
+              </div>
+
+              <Button
+                size="sm"
+                onClick={() => setIsVideoOpen(true)}
+                className="h-10 shrink-0 self-start rounded-full px-5 sm:self-auto"
+              >
+                {ui.playReel[lang]}
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {secondaryItems.map((card) => (
+                <article
+                  key={`${card.title}-${card.idx}`}
+                  onClick={() => handleSelectProject(card.idx, false)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleSelectProject(card.idx, false);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${card.title} project`}
+                  className="group relative aspect-[16/7] cursor-pointer overflow-hidden rounded-[18px] bg-zinc-900 shadow-[0_10px_25px_-10px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:aspect-[4/3] lg:aspect-[4/5]"
+                >
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
+                    <h3 className="line-clamp-1 text-sm font-bold tracking-[-0.02em] text-white sm:text-base">
+                      {card.title}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/85">
+                      {card.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </Wrap>
   );

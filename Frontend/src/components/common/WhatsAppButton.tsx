@@ -2,16 +2,15 @@ import { usePrefs, type Lang } from "@/prefs";
 import { COMPANY, CONTACT } from "@/content";
 
 type Tr = Record<Lang, string>;
-const T = (en: string, ta: string, hi: string): Tr => ({ en, ta, hi });
+const T = (en: string, hi: string): Tr => ({ en, hi });
 
 /* WhatsApp number: uses VITE_WHATSAPP_NUMBER from .env if set, otherwise CONTACT.phone from content.ts.
    Include the country code, e.g. 919876543210 or +91 98765 43210 */
 const NUMBER = String(import.meta.env.VITE_WHATSAPP_NUMBER ?? CONTACT.phone).replace(/\D/g, "");
 
-const label = T("Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்", "व्हाट्सऐप पर चैट करें");
+const label = T("Chat on WhatsApp", "व्हाट्सऐप पर चैट करें");
 const message = T(
   `Hi ${COMPANY}, I’d like to know more about your services.`,
-  `வணக்கம் ${COMPANY}, உங்கள் சேவைகளை பற்றி தெரிந்து கொள்ள விரும்புகிறேன்.`,
   `नमस्ते ${COMPANY}, मैं आपकी सेवाओं के बारे में जानना चाहता/चाहती हूँ।`
 );
 
