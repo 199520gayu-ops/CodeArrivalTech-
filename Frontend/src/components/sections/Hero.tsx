@@ -26,13 +26,13 @@ const SILK = [
 ];
 
 const CARD_IMAGES = [
-  "public/project/arme-m.png",
-  "public/project/D-core-m.png",
-  "public/project/kpr-m.png",
-  "public/project/Stree-m.png",
-  "public/project/Goldenz.png",
-  "public/project/Sk.png",
-  "public/project/tech.png"
+  "/Project/arme-m.png",
+  "/Project/D-core-m.png",
+  "/Project/kpr-m.png",
+  "/Project/stree-m.png",
+  "/Project/Goldenz.png",
+  "/Project/Sk.png",
+  "/Project/tech.png",
 ];
 
 function Ribbon() {

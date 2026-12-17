@@ -26,7 +26,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Olmo",
     metric: "+41% online bookings",
     avatar:
-      "/public/avatars/soni.png",
+      "/avatars/soni.png",
   },
   {
     name: "Daniel Osei",
@@ -34,7 +34,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Saltway",
     metric: "3x trip enquiries",
     avatar:
-      "/public/avatars/dani.png",
+      "/avatars/Dani.png",
     quote:
       "“They turned a slow brochure site into our #1 source of qualified client calls within weeks.”",
   },
@@ -44,7 +44,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Keel Studio",
     metric: "+32% qualified leads",
     avatar:
-      "/public/avatars/kenji.png",
+      "/avatars/kenji.png",
     quote:
       "“Clear timelines, zero agency fluff, and a fast site our marketing team can update in seconds.”",
   },
@@ -54,7 +54,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Fold Architects",
     metric: "2x project enquiries",
     avatar:
-      "/public/avatars/leah.png",
+      "/avatars/leah.png",
     quote:
       "“They rebuilt our site in five weeks and I can change anything myself. I haven’t emailed a developer since.”",
   },
@@ -64,7 +64,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Hale & Finch",
     metric: "+56% booked calls",
     avatar:
-      "/public/avatars/Claire.png",
+      "/avatars/Claire.png",
     quote:
       "“Showing clear pricing upfront doubled the quality of prospects booking onto our calendar.”",
   },
@@ -74,7 +74,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Casa Orla",
     metric: "+27% direct bookings",
     avatar:
-      "/public/avatars/elena.png",
+      "/avatars/Elena.png",
     quote:
       "“Direct bookings went up in the first month, and we pay a lot less commission to the booking sites.”",
   },

@@ -17,8 +17,7 @@ import { Wrap } from "@/components/common/Section";
 
 const WORK_ITEMS = [
   {
-    image:
-      "/public/project/arme-m.png",
+    image: "/Project/arme-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aurora",
@@ -26,8 +25,7 @@ const WORK_ITEMS = [
     fallbackResult: "+240% ROI",
   },
   {
-    image:
-      "public/project/kpr-m.png",
+    image: "/Project/kpr-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     fallbackName: "Kinect",
@@ -35,8 +33,7 @@ const WORK_ITEMS = [
     fallbackResult: "+240% ROI",
   },
   {
-    image:
-      "public/project/D-core-m.png",
+    image: "/Project/D-core-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     fallbackName: "Vista",
@@ -44,8 +41,7 @@ const WORK_ITEMS = [
     fallbackResult: "+240% ROI",
   },
   {
-    image:
-      "public/project/Stree-m.png",
+    image: "/Project/stree-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
     fallbackName: "Ion",
@@ -53,8 +49,7 @@ const WORK_ITEMS = [
     fallbackResult: "+340% ROI",
   },
   {
-    image:
-      "public/project/Goldenz.png",
+    image: "/Project/Goldenz.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
     fallbackName: "Sol",
@@ -62,8 +57,7 @@ const WORK_ITEMS = [
     fallbackResult: "+240% ROI",
   },
   {
-    image:
-      "public/project/Sk.png",
+    image: "/Project/Sk.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aura",
