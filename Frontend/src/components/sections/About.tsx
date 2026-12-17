@@ -8,7 +8,7 @@ import { Wrap } from "@/components/common/Section";
 import { cn } from "@/lib/utils";
 
 const FOUNDER_PHOTO =
-  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85";
+  "/avatars/arun.png"
 
 interface TestimonialItem {
   name: string;
@@ -26,7 +26,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Olmo",
     metric: "+41% online bookings",
     avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/soni.png",
   },
   {
     name: "Daniel Osei",
@@ -34,7 +34,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Saltway",
     metric: "3x trip enquiries",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/dani.png",
     quote:
       "“They turned a slow brochure site into our #1 source of qualified client calls within weeks.”",
   },
@@ -44,7 +44,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Keel Studio",
     metric: "+32% qualified leads",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/kenji.png",
     quote:
       "“Clear timelines, zero agency fluff, and a fast site our marketing team can update in seconds.”",
   },
@@ -54,7 +54,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Fold Architects",
     metric: "2x project enquiries",
     avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/leah.png",
     quote:
       "“They rebuilt our site in five weeks and I can change anything myself. I haven’t emailed a developer since.”",
   },
@@ -64,7 +64,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Hale & Finch",
     metric: "+56% booked calls",
     avatar:
-      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/Claire.png",
     quote:
       "“Showing clear pricing upfront doubled the quality of prospects booking onto our calendar.”",
   },
@@ -74,7 +74,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Casa Orla",
     metric: "+27% direct bookings",
     avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=85",
+      "/public/avatars/elena.png",
     quote:
       "“Direct bookings went up in the first month, and we pay a lot less commission to the booking sites.”",
   },
@@ -136,7 +136,7 @@ export function About() {
     setActiveIdx((i) => (i + 1) % TESTIMONIALS.length);
 
   return (
-    <section className="overflow-x-clip py-12 md:py-16">
+    <section className="overflow-x-clip pb-12 pt-16 md:pb-16 md:pt-20">
       <Wrap id="about" className="pb-0 pt-0">
         {/* Top Founder / Team Section */}
         <div className="grid items-start gap-10 md:grid-cols-12 md:gap-12">
@@ -159,9 +159,12 @@ export function About() {
               >
                 ☞
               </span>
-              <h2 className="max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-4xl md:text-[3.1rem]">
-                {ui.meetH[lang]}
-              </h2>
+              <h2
+  style={{ lineHeight: 1 }}
+  className="max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl md:text-[3.1rem]"
+>
+  {ui.meetH[lang]}
+</h2>
             </div>
 
             <p className="mt-5 max-w-xl text-base leading-[1.6] text-muted-foreground sm:text-[17px]">

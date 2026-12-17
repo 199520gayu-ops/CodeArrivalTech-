@@ -72,7 +72,7 @@ export function Pricing() {
               className={cn(
                 "flex flex-col rounded-[24px] border p-7 sm:p-8 transition-all duration-200",
                 isHot
-                  ? "border-zinc-900 bg-[#141414] text-white shadow-[0_20px_44px_-14px_rgba(0,0,0,0.28)]"
+                  ? "border-zinc-900 bg-[#141414] text-white shadow-[0_20px_44px_-14px_rgba(0,0,0,0.28)] dark:border-brand/40 dark:bg-brand/20"
                   : "border-border/70 bg-card text-foreground shadow-[0_8px_24px_-12px_rgba(0,0,0,0.06)]"
               )}
             >
@@ -89,7 +89,7 @@ export function Pricing() {
                 {isHot && (
                   <span
                     style={{ fontFamily: "'Caveat', cursive" }}
-                    className="-rotate-3 text-xl font-semibold leading-none text-brand"
+                    className="-rotate-3 text-xl font-semibold leading-none text-brand dark:text-brand-foreground"
                   >
                     {ui.picked[lang]}
                   </span>

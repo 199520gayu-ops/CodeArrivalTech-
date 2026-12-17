@@ -26,13 +26,13 @@ const SILK = [
 ];
 
 const CARD_IMAGES = [
-  "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=85",
+  "public/project/arme-m.png",
+  "public/project/D-core-m.png",
+  "public/project/kpr-m.png",
+  "public/project/Stree-m.png",
+  "public/project/Goldenz.png",
+  "public/project/Sk.png",
+  "public/project/tech.png"
 ];
 
 function Ribbon() {
@@ -165,7 +165,11 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <p className="mx-auto mt-14 max-w-3xl text-center text-2xl font-medium leading-snug tracking-tight sm:mt-16 md:text-4xl">{ui.intro[lang]}</p>
+        <p className="mx-auto mt-14 max-w-3xl text-center text-2xl font-medium leading-snug tracking-tight sm:mt-16 md:text-4xl">
+          {ui.introStart[lang]}{" "}
+          <span className="text-brand">{ui.introHighlight[lang]}</span>
+          {ui.introEnd[lang]}
+        </p>
       </Wrap>
     </section>
   );

@@ -18,7 +18,7 @@ import { Wrap } from "@/components/common/Section";
 const WORK_ITEMS = [
   {
     image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+      "/public/project/arme-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aurora",
@@ -27,7 +27,7 @@ const WORK_ITEMS = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85",
+      "public/project/kpr-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     fallbackName: "Kinect",
@@ -36,7 +36,7 @@ const WORK_ITEMS = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=85",
+      "public/project/D-core-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     fallbackName: "Vista",
@@ -45,7 +45,7 @@ const WORK_ITEMS = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85",
+      "public/project/Stree-m.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
     fallbackName: "Ion",
@@ -54,7 +54,7 @@ const WORK_ITEMS = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
+      "public/project/Goldenz.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
     fallbackName: "Sol",
@@ -63,7 +63,7 @@ const WORK_ITEMS = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+      "public/project/Sk.png",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     fallbackName: "Aura",
@@ -168,6 +168,14 @@ export function Work() {
         data-gsap-item
         className="relative overflow-hidden rounded-[28px] border border-border bg-card p-4 text-foreground shadow-[0_18px_45px_-18px_rgba(15,23,42,0.1)] sm:p-6 lg:p-8"
       >
+        <div className="mb-6 flex items-center gap-3">
+          <span className="select-none text-2xl leading-none text-foreground md:text-3xl" aria-hidden="true">
+            ☞
+          </span>
+          <h2 className="text-3xl font-semibold tracking-[-0.035em] text-foreground md:text-[2.75rem]">
+            {ui.work[lang]}
+          </h2>
+        </div>
         <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <article
@@ -325,14 +333,11 @@ export function Work() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
-                  {ui.work[lang]} · {featured.title}
+                  {ui.featuredProject[lang]} · {featured.title}
                 </p>
-                <h2 className="mt-2 max-w-2xl text-2xl font-bold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-3xl">
+                <h3 className="mt-2 max-w-2xl text-2xl font-bold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-3xl">
                   {featured.description}
-                </h2>
-                <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {ui.workSub[lang]}
-                </p>
+                </h3>
               </div>
 
               <Button

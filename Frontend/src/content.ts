@@ -3,7 +3,7 @@ export type Tr = Record<Lang, string>;
 const T = (en: string, hi: string): Tr => ({ en, hi });
 
 export const COMPANY = "Code Arrival Tech";
-export const CONTACT = { email: "hello@codearrival.tech", phone: "+91 63695 46516", address: "Tambaram, Chennai, India" };
+export const CONTACT = { email: "hello@codearrival.tech", phone: "+91 63695 46516", address: "Pondicherry, India" };
 
 export const ui = {
   nav: [
@@ -15,7 +15,7 @@ export const ui = {
   ],
   cta: T("Book a free call", "फ्री कॉल बुक करें"),
   seeWork: T("See our work", "हमारा काम देखें"),
-  badge: T("Software studio in Chennai", "चेन्नई में सॉफ्टवेयर स्टूडियो"),
+  badge: T("Software studio in Pondicherry", "पुडुचेरी में सॉफ्टवेयर स्टूडियो"),
   spots: T("2 spots open in January", "जनवरी में 2 स्लॉट खाली"),
   h1a: T("We build websites and apps that", "हम वेबसाइट और ऐप बनाते हैं जो"),
   h1b: T("bring you", "आपको दिलाएँ"),
@@ -24,10 +24,10 @@ export const ui = {
     "बढ़ते व्यवसायों के लिए तेज़, आधुनिक सॉफ्टवेयर। ज़्यादातर प्रोजेक्ट पाँच हफ्तों में लाइव हो जाते हैं, और कंटेंट आपके नियंत्रण में रहता है।"),
   noPitch: T("free 20 minute call, no pitch", "फ्री 20 मिनट की कॉल, कोई पिच नहीं"),
   rating: T("4.9 from 62 reviews", "62 रिव्यू में 4.9"),
-  intro: T("We’re a small team in Chennai building websites, web apps and business software for restaurants, clinics, firms and startups. Every project is fast, secure and easy to manage.",
-    "हम चेन्नई की एक छोटी टीम हैं जो रेस्टोरेंट, क्लिनिक, फर्म और स्टार्टअप के लिए वेबसाइट, वेब ऐप और बिज़नेस सॉफ्टवेयर बनाती है। हर प्रोजेक्ट तेज़, सुरक्षित और संभालने में आसान।"),
+  introStart: T("We’re a small team in Pondicherry building websites, web apps and business software for", "हम पुडुचेरी की एक छोटी टीम हैं जो"),
+  introHighlight: T("restaurants, clinics, firms and startups", "रेस्टोरेंट, क्लिनिक, फर्म और स्टार्टअप"),
+  introEnd: T(". Every project is fast, secure and easy to manage.", "के लिए वेबसाइट, वेब ऐप और बिज़नेस सॉफ्टवेयर बनाती है। हर प्रोजेक्ट तेज़, सुरक्षित और संभालने में आसान।"),
   work: T("Recent work", "हाल का काम"),
-  workSub: T("Explore this project and browse a few more of our recent builds.", "इस प्रोजेक्ट को देखें और हमारे कुछ अन्य हालिया काम भी देखें।"),
   playReel: T("Watch featured reel", "फीचर्ड रील देखें"),
   featuredProject: T("Featured project", "चुनिंदा प्रोजेक्ट"),
   nowPlaying: T("Now playing", "अभी चल रहा है"),
@@ -46,7 +46,7 @@ export const ui = {
     T("We design your first screen ourselves", "पहली स्क्रीन हम खुद डिज़ाइन करते हैं"),
     T("You get a phone number, not a ticket queue", "टिकट कतार नहीं, फोन नंबर मिलता है"),
   ],
-  founder: T("Founder and lead", "फाउंडर और लीड"),
+  founder: T(" Mr. Arun Kumar Founder and lead", "फाउंडर और लीड"),
   bookTeam: T("Book a call with us", "हमसे कॉल बुक करें"),
   quote: T("“Our old site was a PDF menu and a phone number. Now people book a table from Instagram in two taps, and Tuesday nights are full.”",
     "“हमारी पुरानी साइट बस एक PDF मेन्यू और फोन नंबर थी। अब लोग इंस्टाग्राम से दो टैप में टेबल बुक करते हैं, और मंगलवार की रातें भरी रहती हैं।”"),
@@ -70,7 +70,7 @@ export const ui = {
     send: T("Book my free call", "मेरी फ्री कॉल बुक करें"), sending: T("Sending…", "भेज रहे हैं…"),
     ok: T("Thanks! We’ll reply within 4 hours.", "धन्यवाद! हम 4 घंटे में जवाब देंगे।"),
     err: T("Something went wrong. Please email us instead.", "कुछ गड़बड़ हुई। कृपया हमें ईमेल करें।") },
-  footer: T("A small Chennai studio that designs and builds fast websites and software for growing businesses.", "चेन्नई का छोटा स्टूडियो जो बढ़ते व्यवसायों के लिए तेज़ वेबसाइट और सॉफ्टवेयर बनाता है।"),
+  footer: T("A small Pondicherry studio that designs and builds fast websites and software for growing businesses.", "पुडुचेरी का छोटा स्टूडियो जो बढ़ते व्यवसायों के लिए तेज़ वेबसाइट और सॉफ्टवेयर बनाता है।"),
   tips: T("Tech tips, once a month", "महीने में एक बार टेक टिप्स"),
   subscribe: T("Subscribe", "सब्सक्राइब"),
   rights: T("All rights reserved.", "सर्वाधिकार सुरक्षित।"),
